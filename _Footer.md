@@ -1,12 +1,27 @@
-## Function Description: Pathway Annotation
-This function appears to be a pathway information annotation function for three types of pathways - EC, KO, and MetaCyc. It takes four arguments - file, pathway, daa_results_df, and ko_to_kegg.
-+ The 'file' argument contains the address to store Picrust2 export files, while 'pathway' is a character that specifies the pathway.
- + The 'daa_results_df' argument is a data frame that contains the results of the pathway_daa function, and 'ko_to_kegg' is a character that determines whether to convert ko abundance to kegg pathway abundance.
+# Pathway Information Annotation Function
 
-### Arguments:
-+ file: Address to store Picrust2 export files
-+ pathway: Character that specifies the pathway
-+ daa_results_df: Data frame that contains the results of the pathway_daa function
-+ ko_to_kegg: Character that determines whether to convert ko abundance to kegg pathway abundance
-### Function Workflow:
-The function first checks whether the 'file' and 'daa_results_df' arguments are not null. If both are null, it throws an error. Then, it checks the file format and reads the file. It adds a column named 'description' and then proceeds to annotate the pathways. For 'KO' pathway, it loads the KO_reference.RData file, checks for the matching KO_reference values, and fills in the 'description' column. For 'EC' and 'MetaCyc' pathways,
+This function annotates pathway information for three types of pathways: EC, KO, and MetaCyc. 
+
+## Arguments
+
+- `file`: The address to store Picrust2 export files.
+- `pathway`: A character that specifies the pathway.
+- `daa_results_df`: A data frame that contains the results of the pathway_daa function.
+- `ko_to_kegg`: A character that determines whether to convert KO abundance to KEGG pathway abundance.
+
+## Process
+
+1. The function checks if the `file` and `daa_results_df` arguments are not null. If both are null, it throws an error. 
+2. It checks the file format and reads the file. 
+3. It adds a column named 'description' and annotates the pathways:
+   - For 'KO' pathway, it loads the KO_reference.RData file, checks for matching KO_reference values, and fills in the 'description' column. 
+   - For 'EC' and 'MetaCyc' pathways, it loads the respective reference files and proceeds in a similar way.
+4. If the `daa_results_df` argument is not null, it checks whether to convert the KO abundance to KEGG pathway abundance:
+   - If not, it proceeds in the same way as described above. 
+   - If yes, it filters the `daa_results_df` based on a p-value threshold of 0.05, adds four new columns, and connects to the KEGG database to get the latest results. 
+   - It then checks if the number of pathways with statistical significance is too many and prints a message accordingly. If not, it uses the `keggGet` function to retrieve the pathway information and fills in the new columns.
+5. Finally, it returns the annotated abundance or annotated `daa_results_df`, depending on the input.
+
+## Output
+
+The annotated abundance or annotated `daa_results_df`.
