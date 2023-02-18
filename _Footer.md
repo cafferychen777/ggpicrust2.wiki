@@ -25,3 +25,26 @@ This function annotates pathway information for three types of pathways: EC, KO,
 ## Output
 
 The annotated abundance or annotated `daa_results_df`.
+
+## `ko2kegg_abundance` function
+
+This function converts the KO abundance in picrust2 export files to KEGG pathway abundance.
+
+### Input
+- `file`: A character string, the address of the file containing the KO abundance data obtained from picrust2 export files.
+
+### Output
+- A data frame, `kegg_abundance`
+
+### Functionality
+1. The function first determines the file format based on the file extension.
+2. It then reads the file using the appropriate delimiter based on the file format. If the file format is not one of the accepted formats (`.tsv`, `.txt`, or `.csv`), the function stops with an error message.
+3. The KEGG reference data is loaded from the package `ggpicrust2`.
+4. Sample names and KEGG pathway names are extracted from the abundance data and the reference data.
+5. A matrix is initialized to store the KEGG pathway abundance.
+6. The function then loops through each KEGG pathway and sample to calculate the abundance.
+7. The kegg pathways with zero abundance in all the samples are removed.
+8. The kegg abundance matrix is converted to a data frame.
+9. The updated kegg abundance data frame is returned as the final output.
+
+Note: The calculation may take a long time, so the function provides a message to inform the user to be patient.
