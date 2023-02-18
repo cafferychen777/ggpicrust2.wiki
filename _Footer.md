@@ -1,3 +1,43 @@
+# ggpicrust2 Function
+
+The `ggpicrust2` function integrates pathway name/description annotations, ten of the most advanced differential abundance (DA) methods, and visualization of DA results. 
+
+## Inputs
+- `file`: A character, the file path to store picrust2 export files
+- `metadata`: A tibble, consisting of sample information
+- `group`: A character, name of the group
+- `pathway`: A character, consisting of "EC", "KO", "MetaCyc"
+- `daa_method`: A character, the chosen differential abundance analysis (DA) method
+- `ko_to_kegg`: A character to control the conversion of KO abundance to KEGG abundance
+- `p.adjust`: A character, the method to adjust p-values
+- `order`: A character to control the order of the main plot rows
+- `p_values_bar`: A character to control if the main plot has the p_values bar
+- `x_lab`: A character to control the x-axis label name
+- `select`: A vector consisting of pathway names to be selected
+- `reference`: A character, a reference group level for several DA methods
+- `colors`: A vector consisting of colors number
+
+## Outputs
+- `daa.results.df`: A dataframe of DA results
+
+## Examples
+Here is an example of using the `ggpicrust2` function:
+```
+ggpicrust2(file = "picrust2_export.txt",
+           metadata = sample_metadata,
+           group = "treatment",
+           pathway = "KO",
+           daa_method = "ALDEx2",
+           ko_to_kegg = FALSE,
+           p.adjust = "BH",
+           order = "group",
+           p_values_bar = TRUE,
+           x_lab = "pathway_name",
+           select = c("pathway1", "pathway2"),
+           reference = "control",
+           colors = c("red", "blue"))
+```
+
 # Pathway Information Annotation Function
 
 This function annotates pathway information for three types of pathways: EC, KO, and MetaCyc. 
