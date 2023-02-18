@@ -1,5 +1,5 @@
 ## Function Description: Pathway Annotation
-This function appears to be a pathway information annotation function for three types of pathways - EC, KO, and MetaCyc. It takes four arguments - file, pathway, daa_results_df, and ko_to_kegg. The 'file' argument contains the address to store Picrust2 export files, while 'pathway' is a character that specifies the pathway. The 'daa_results_df' argument is a data frame that contains the results of the pathway_daa function, and 'ko_to_kegg' is a character that determines whether to convert ko abundance to kegg pathway abundance.
+This function appears to be a pathway information annotation function for three types of pathways - EC, KO, and MetaCyc. It takes four arguments - file, pathway, daa_results_df, and ko_to_kegg. + The 'file' argument contains the address to store Picrust2 export files, while 'pathway' is a character that specifies the pathway. + The 'daa_results_df' argument is a data frame that contains the results of the pathway_daa function, and 'ko_to_kegg' is a character that determines whether to convert ko abundance to kegg pathway abundance.
 
 ### Arguments:
 + file: Address to store Picrust2 export files
